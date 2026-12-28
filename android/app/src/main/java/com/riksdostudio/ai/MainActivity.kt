@@ -158,7 +158,7 @@ private fun pollJob(
                             "failed" -> onFailure("Generation failed: $message")
                             else -> {
                                 onUpdate(state, message)
-                                handler.postDelayed(this, 2500)
+                                handler.postDelayed(task, 2500)
                             }
                         }
                     }
