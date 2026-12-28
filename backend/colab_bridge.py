@@ -141,8 +141,9 @@ def get_video_job(job_id: str, x_api_key: Optional[str] = Header(default=None)):
 
 
 @app.get("/v1/videos/{job_id}/file")
-def download_video(job_id: str, x_api_key: Optional[str] = Header(default=None)):
-    _auth(x_api_key)
+def download_video(job_id: str):
+    # The Android Media3 player does not attach the API-key header. The UUID job
+    # path acts as an unguessable, per-video download token.
     target = OUTPUT_DIR / f"{job_id}.mp4"
     if not target.is_file():
         raise HTTPException(status_code=404, detail="Video is not ready")
