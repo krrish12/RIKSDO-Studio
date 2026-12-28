@@ -135,7 +135,8 @@ private fun pollJob(
     onFailure: (String) -> Unit
 ) {
     val handler = android.os.Handler(android.os.Looper.getMainLooper())
-    val task = object : Runnable {
+    lateinit var task: Runnable
+    task = object : Runnable {
         override fun run() {
             val request = Request.Builder().url(base.trimEnd('/') + "/v1/videos/$id")
                 .addHeader("X-API-Key", key).get().build()
