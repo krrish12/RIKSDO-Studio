@@ -1,0 +1,3 @@
+[submodule "backend/wan2.1"]
+	path = backend/wan2.1
+	url = https://github.com/Wan-Video/Wan2.1.git

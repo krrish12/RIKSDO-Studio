@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 load_dotenv()
 
-WAN_SOURCE_DIR = Path(os.getenv("WAN_SOURCE_DIR", "./wan2.1")).resolve()
+WAN_SOURCE_DIR = Path(os.getenv("WAN_SOURCE_DIR", str(Path(__file__).resolve().parent / "wan2.1"))).resolve()
 MODEL_DIR = Path(os.getenv("WAN_MODEL_DIR", "")).resolve() if os.getenv("WAN_MODEL_DIR") else None
 OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", "./outputs")).resolve()
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
